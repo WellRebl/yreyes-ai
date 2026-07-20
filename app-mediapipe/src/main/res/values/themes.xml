@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Base application theme targeting native system styles -->
+    <style name="Theme.YrEyesAI" parent="android:Theme.Material.NoActionBar">
+        <!-- Status bar and navigation bar setup -->
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+</resources>
