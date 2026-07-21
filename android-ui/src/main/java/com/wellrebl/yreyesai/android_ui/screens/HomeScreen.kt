@@ -22,23 +22,65 @@ import com.wellrebl.yreyesai.android_ui.components.TextMuted
 import com.wellrebl.yreyesai.android_ui.viewmodels.HomeViewModel
 
 /**
- * Temporary Domain Models for Eye States.
- * TODO: These models will be relocated to the pure :domain module during the upcoming data-driven refactoring phase.
+ * Presentation Model mapping user's current eye wellness state to dedicated workout configurations.
+ *
+ * TODO: This metadata layout configuration will be refactored into the dynamic asset pipeline
+ * and localized via standard Android resource management systems in the next iteration.
+ *
+ * @property title The localized Russian string displayed on the card component.
+ * @property englishTitle The fallback or diagnostic English localized identifier.
+ * @property icon Visual emoji anchor representing the eye fatigue or wellness archetype.
+ * @property description Explanatory text summarizing the anatomical focus of the associated workout.
+ * @property workoutId Strict unique identifier matching the JSON-driven data domain specifications.
  */
 enum class EyeFeeling(
+    val workoutId: String,
     val title: String,
     val englishTitle: String,
     val icon: String,
     val description: String
 ) {
-    Normal(title = "Норма", englishTitle = "Fine", icon = "🙂", description = "Глаза в порядке, можно поддержать фокус и тонус."),
-    Discomfort(title = "Дискомфорт", englishTitle = "Irritated", icon = "😣", description = "Есть сухость, раздражение или ощущение, что глазам некомфортно."),
-    Strained(title = "Напряжение", englishTitle = "Strained", icon = "😵‍💫", description = "Глаза напряжены после работы, чтения или экрана."),
-    Tired(title = "Усталость", englishTitle = "Tired", icon = "😴", description = "Глазам нужен более мягкий восстановительный режим.")
+    Normal(
+        workoutId = "workout_normal_maintenance",
+        title = "Норма",
+        englishTitle = "Fine",
+        icon = "🙂",
+        description = "Глаза в порядке, можно поддержать фокус и тонус."
+    ),
+    Discomfort(
+        workoutId = "workout_discomfort_soothing",
+        title = "Дискомфорт",
+        englishTitle = "Irritated",
+        icon = "😣",
+        description = "Есть сухость, раздражение или ощущение, что глазам некомфортно."
+    ),
+    Strained(
+        workoutId = "workout_tension_relaxation",
+        title = "Напряжение",
+        englishTitle = "Strained",
+        icon = "😵‍💫",
+        description = "Глаза напряжены после работы, чтения или экрана."
+    ),
+    Tired(
+        workoutId = "workout_fatigue_recovery",
+        title = "Усталость",
+        englishTitle = "Tired",
+        icon = "😴",
+        description = "Глазам нужен более мягкий восстановительный режим."
+    )
 }
 
 /**
- * Main Content Screen. Completely stateless, relying entirely on the decoupled ViewModel.
+ * Main Dashboards and Wellbeing Assessment Content Screen.
+ *
+ * Completely stateless layout utilizing unidirectional data flow mechanics, delegating business
+ * evaluations to the architecture presentation layer and handling interactive navigation triggers.
+ *
+ * @param viewModel Presentation logic state holder providing runtime contextual properties.
+ * @param selectedTab Core navigation state flag tracking the active platform container tab item.
+ * @param onTabSelected Event handler callback emitted when the global host navigation requests state alterations.
+ * @param onOpenTraining Event handler callback emitting the strict domain workout configuration key for active tracking execution.
+ * @param modifier Explicit layout modifier passed to customize the core container presentation layer.
  */
 @Composable
 fun HomeScreen(
@@ -58,7 +100,6 @@ fun HomeScreen(
             color = MaterialTheme.colorScheme.background
         ) {
             ScreenWithBottomNav(selectedTab = selectedTab, onTabSelected = onTabSelected) {
-
                 LazyColumn(
                     modifier = Modifier.fillMaxSize(),
                     contentPadding = PaddingValues(
@@ -81,18 +122,14 @@ fun HomeScreen(
                             )
                         }
                     }
-
                     item {
                         EyeStateCard(
                             onFeelingSelected = { feeling ->
-                                // Resolves the destination complex routing code via business rules
-                                val targetComplexId = viewModel.onFeelingSelected(feeling.title)
-                                // Routes the user directly to the first exercise screen of the selected complex
-                                onOpenTraining(targetComplexId)
+                                // Direct routing via strict domain identifier without intermediate string evaluation loops
+                                onOpenTraining(feeling.workoutId)
                             }
                         )
                     }
-
                     item {
                         // TODO: Connect the real local persistence database history from ViewModel stream later
                         QuickStatsRow(sessions = emptyList())
@@ -104,20 +141,19 @@ fun HomeScreen(
 }
 
 /**
- * Static UI Layout Compiler Preview for Android Studio.
+ * Static UI Layout Compiler Preview Environment for Android Studio Canvas.
  */
 @Preview(showBackground = true, name = "Home Screen Light Mode")
 @Composable
 fun HomeScreenPreview() {
     // Local remember-scoped viewmodel instantiation tailored specifically for the IDE preview tool
     val mockViewModel = remember { HomeViewModel() }
-
     HomeScreen(
         viewModel = mockViewModel,
         selectedTab = MainTab.HOME,
         onTabSelected = {},
         onOpenTraining = { trainingId ->
-            // Diagnostic stub container capturing interactive tap payloads
+            // Diagnostic stub container capturing interactive tap payloads for trace verification
         }
     )
 }
