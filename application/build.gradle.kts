@@ -11,3 +11,9 @@ kotlin {
         jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_21
     }
 }
+
+dependencies {
+    implementation(project(":domain"))
+
+    implementation(libs.kotlinx.coroutines.core)
+}
