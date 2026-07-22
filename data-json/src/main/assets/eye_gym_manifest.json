@@ -1,0 +1,37 @@
+{
+  "exercises": [
+    {
+      "id": "ex_blink_warmup",
+      "pattern": {
+        "type": "Blink",
+        "requiredOpennessDelta": 0.15
+      },
+      "target": {
+        "type": "RepetitionBound",
+        "count": 10
+      }
+    },
+    {
+      "id": "ex_center_hold",
+      "pattern": {
+        "type": "Hold",
+        "zone": "CENTER",
+        "amplitudeThreshold": 0.75
+      },
+      "target": {
+        "type": "TimeBound",
+        "seconds": 5
+      }
+    }
+  ],
+  "workouts": [
+    {
+      "id": "workout_comfort_01",
+      "nameKey": "ui.workout.comfort.title",
+      "exerciseIds": [
+        "ex_blink_warmup",
+        "ex_center_hold"
+      ]
+    }
+  ]
+}
