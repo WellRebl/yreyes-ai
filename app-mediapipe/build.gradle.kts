@@ -45,6 +45,7 @@ dependencies {
     implementation(project(":domain"))
     implementation(project(":application"))
     implementation(project(":android-ui"))
+    implementation(project(":data-json"))
     implementation(project(":ml-models:mediapipe"))
 
     // Базовые Android библиотеки
