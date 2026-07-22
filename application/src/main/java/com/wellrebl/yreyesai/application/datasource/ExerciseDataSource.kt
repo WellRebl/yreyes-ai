@@ -24,4 +24,12 @@ interface ExerciseDataSource {
      * @return A [Result] encapsulating the list of resolved [Exercise] entities.
      */
     suspend fun getExercisesByIds(ids: List<String>): Result<List<Exercise>>
+
+    /**
+     * Retrieves all standalone eye exercises configured within the system manifest.
+     *
+     * @return A [Result] encapsulating a list of all discovered domain [Exercise] entities.
+     */
+    suspend fun getAllExercises(): Result<List<Exercise>>
+
 }

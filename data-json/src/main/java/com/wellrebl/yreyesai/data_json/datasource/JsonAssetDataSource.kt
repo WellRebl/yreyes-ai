@@ -19,7 +19,7 @@ import java.io.InputStreamReader
 class JsonAssetDataSource(
     private val assetManager: AssetManager,
     private val json: Json,
-    private val manifestFileName: String = "eye_gymnastics_manifest.json"
+    private val manifestFileName: String = "eye_gym_manifest.json"
 ) : ExerciseDataSource, WorkoutDataSource {
 
     // Lazy structural cache initialized on the first low-level parsing request
@@ -35,6 +35,11 @@ class JsonAssetDataSource(
         ids.map { id ->
             requireNotNull(manifest.exercisesPool[id]) { "Exercise batch target reference '$id' not found in JSON." }
         }
+    }
+
+    override suspend fun getAllExercises(): Result<List<Exercise>> = runCatching {
+        val manifest = loadAndCompileManifest()
+        manifest.exercisesPool.values.toList()
     }
 
     override suspend fun getWorkoutById(id: String): Result<Workout> = runCatching {
