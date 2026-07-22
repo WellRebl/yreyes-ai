@@ -43,6 +43,14 @@ sealed interface PatternDto {
     ) : PatternDto
 
     @Serializable
+    @SerialName("DynamicHoldSequence")
+    data class DynamicHoldSequenceDto(
+        @SerialName("zones") val zones: List<GazeZone>,
+        @SerialName("switchIntervalSeconds") val switchIntervalSeconds: Int,
+        @SerialName("amplitudeThreshold") val amplitudeThreshold: Float
+    ) : PatternDto
+
+    @Serializable
     @SerialName("NoTracking")
     data object NoTrackingDto : PatternDto
 }

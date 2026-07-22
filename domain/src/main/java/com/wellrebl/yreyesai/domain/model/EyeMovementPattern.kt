@@ -22,47 +22,21 @@ enum class GazeZone { CENTER, LEFT, RIGHT, UP, DOWN, DISTANT }
 
 /**
  * Specifies the physiological eye movement archetype and its mathematical constraints for AI validation.
- *
- * This contract drives dynamic JSON ingestion, enabling polymorphic configuration mapping
- * across analytical eye-tracking frameworks without strict hardware layout knowledge.
  */
 sealed interface EyeMovementPattern {
 
-    /**
-     * Mandates continuous gaze maintenance within an explicitly declared geometric coordinate segment.
-     *
-     * @property zone The targeted discrete focus quadrant.
-     * @property amplitudeThreshold Target boundary sensitivity index scaled from 0.0f to 1.0f.
-     */
     data class Hold(val zone: GazeZone, val amplitudeThreshold: Float) : EyeMovementPattern {
         init {
-            require(amplitudeThreshold in 0.0f..1.0f) {
-                "Amplitude threshold must fall inside [0.0, 1.0], but was: $amplitudeThreshold"
-            }
+            require(amplitudeThreshold in 0.0f..1.0f) { "Amplitude threshold must fall inside [0.0, 1.0], but was: $amplitudeThreshold" }
         }
     }
 
-    /**
-     * Validates continuous structural orbital tracking paths using sequentially verified sector checkpoints.
-     *
-     * @property direction Target mechanical rotatory pathway vector.
-     * @property radiusThreshold Minimum required circular radius intensity boundary scaled from 0.0f to 1.0f.
-     */
     data class Circular(val direction: RotationDirection, val radiusThreshold: Float) : EyeMovementPattern {
         init {
-            require(radiusThreshold in 0.0f..1.0f) {
-                "Radius threshold must fall inside [0.0, 1.0], but was: $radiusThreshold"
-            }
+            require(radiusThreshold in 0.0f..1.0f) { "Radius threshold must fall inside [0.0, 1.0], but was: $radiusThreshold" }
         }
     }
 
-    /**
-     * Enforces linear trajectory verification between polar opposite corner boundaries.
-     *
-     * @property startPoint Geometric initialization focal sector.
-     * @property endPoint Geometric termination target sector.
-     * @property smoothnessThreshold Linear path error tolerance checking vector variance index from 0.0f to 1.0f.
-     */
     data class Diagonal(
         val startPoint: DiagonalPoint,
         val endPoint: DiagonalPoint,
@@ -70,27 +44,30 @@ sealed interface EyeMovementPattern {
     ) : EyeMovementPattern {
         init {
             require(startPoint != endPoint) { "Diagonal pathway boundaries cannot share identical coordinates." }
-            require(smoothnessThreshold in 0.0f..1.0f) {
-                "Smoothness threshold must fall inside [0.0, 1.0], but was: $smoothnessThreshold"
-            }
+            require(smoothnessThreshold in 0.0f..1.0f) { "Smoothness threshold must fall inside [0.0, 1.0], but was: $smoothnessThreshold" }
         }
     }
 
-    /**
-     * Tracks discrete eyelid velocity and distance alteration dynamics.
-     *
-     * @property requiredOpennessDelta Minimum required EAR differential confirming validation from 0.0f to 1.0f.
-     */
     data class Blink(val requiredOpennessDelta: Float) : EyeMovementPattern {
         init {
-            require(requiredOpennessDelta in 0.0f..1.0f) {
-                "Openness delta threshold must fall inside [0.0, 1.0], but was: $requiredOpennessDelta"
-            }
+            require(requiredOpennessDelta in 0.0f..1.0f) { "Openness delta threshold must fall inside [0.0, 1.0], but was: $requiredOpennessDelta" }
         }
     }
 
     /**
-     * Suspends machine learning video analysis pipelines during recreational intermissions.
+     * Требует последовательного перевода и удержания взгляда по заданной цепочке зон.
      */
+    data class DynamicHoldSequence(
+        val zones: List<GazeZone>,
+        val switchIntervalSeconds: Int,
+        val amplitudeThreshold: Float
+    ) : EyeMovementPattern {
+        init {
+            require(zones.isNotEmpty()) { "The zone sequence cannot be empty." }
+            require(switchIntervalSeconds > 0) { "Switch interval must be greater than zero." }
+            require(amplitudeThreshold in 0.0f..1.0f) { "Amplitude threshold must fall inside [0.0, 1.0], but was: $amplitudeThreshold" }
+        }
+    }
+
     data object NoTracking : EyeMovementPattern
 }

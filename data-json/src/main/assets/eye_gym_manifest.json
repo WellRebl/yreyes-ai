@@ -1,36 +1,545 @@
 {
   "exercises": [
     {
-      "id": "ex_blink_warmup",
+      "id": "ex_blink",
+      "title": "Блик",
+      "description": "Быстро и легко поморгай 12 секунд без напряжения. Отдохни 8 секунд. Повтори 3 раза.",
+      "voice_prompts": [
+        "Моргай",
+        "Отдохни"
+      ],
       "pattern": {
         "type": "Blink",
         "requiredOpennessDelta": 0.15
       },
       "target": {
-        "type": "RepetitionBound",
-        "count": 10
+        "type": "TimeBound",
+        "seconds": 60
       }
     },
     {
-      "id": "ex_center_hold",
+      "id": "ex_vertical",
+      "title": "Вертикаль",
+      "description": "Медленно посмотри вверх, потом вниз. Повтори 10 раз.",
+      "voice_prompts": [
+        "Вверх",
+        "Вниз"
+      ],
       "pattern": {
-        "type": "Hold",
-        "zone": "CENTER",
+        "type": "DynamicHoldSequence",
+        "zones": [
+          "UP",
+          "DOWN"
+        ],
+        "switchIntervalSeconds": 2,
         "amplitudeThreshold": 0.75
       },
       "target": {
         "type": "TimeBound",
-        "seconds": 5
+        "seconds": 40
+      }
+    },
+    {
+      "id": "ex_horizontal",
+      "title": "Горизонталь",
+      "description": "Медленно посмотри влево, потом вправо. Повтори 10 раз.",
+      "voice_prompts": [
+        "Влево",
+        "Вправо"
+      ],
+      "pattern": {
+        "type": "DynamicHoldSequence",
+        "zones": [
+          "LEFT",
+          "RIGHT"
+        ],
+        "switchIntervalSeconds": 2,
+        "amplitudeThreshold": 0.75
+      },
+      "target": {
+        "type": "TimeBound",
+        "seconds": 40
+      }
+    },
+    {
+      "id": "ex_diagonal_1",
+      "title": "Диагональ 1",
+      "description": "Медленно переводи взгляд по диагонали вправо-вверх, затем влево-вниз и обратно. Повтори 5 раз.",
+      "voice_prompts": [
+        "Вверх",
+        "Вниз"
+      ],
+      "pattern": {
+        "type": "Diagonal",
+        "startPoint": "TOP_RIGHT",
+        "endPoint": "BOTTOM_LEFT",
+        "smoothnessThreshold": 0.5
+      },
+      "target": {
+        "type": "TimeBound",
+        "seconds": 25
+      }
+    },
+    {
+      "id": "ex_diagonal_1_long",
+      "title": "Диагональ 1 (Интенсивная)",
+      "description": "Медленно переводи взгляд по диагонали вправо-вверх, затем влево-вниз и обратно. Повтори 10 раз.",
+      "voice_prompts": [
+        "Вверх",
+        "Вниз"
+      ],
+      "pattern": {
+        "type": "Diagonal",
+        "startPoint": "TOP_RIGHT",
+        "endPoint": "BOTTOM_LEFT",
+        "smoothnessThreshold": 0.5
+      },
+      "target": {
+        "type": "TimeBound",
+        "seconds": 50
+      }
+    },
+    {
+      "id": "ex_diagonal_2",
+      "title": "Диагональ 2",
+      "description": "Медленно переводи взгляд по диагонали влево-вверх, затем вправо-вниз и обратно. Повтори 5 раз.",
+      "voice_prompts": [
+        "Вверх",
+        "Вниз"
+      ],
+      "pattern": {
+        "type": "Diagonal",
+        "startPoint": "TOP_LEFT",
+        "endPoint": "BOTTOM_RIGHT",
+        "smoothnessThreshold": 0.5
+      },
+      "target": {
+        "type": "TimeBound",
+        "seconds": 25
+      }
+    },
+    {
+      "id": "ex_diagonal_2_long",
+      "title": "Диагональ 2 (Интенсивная)",
+      "description": "Медленно переводи взгляд по диагонали влево-вверх, затем вправо-вниз и обратно. Повтори 10 раз.",
+      "voice_prompts": [
+        "Вверх",
+        "Вниз"
+      ],
+      "pattern": {
+        "type": "Diagonal",
+        "startPoint": "TOP_LEFT",
+        "endPoint": "BOTTOM_RIGHT",
+        "smoothnessThreshold": 0.5
+      },
+      "target": {
+        "type": "TimeBound",
+        "seconds": 50
+      }
+    },
+    {
+      "id": "ex_circles",
+      "title": "Круги",
+      "description": "Опиши глазами медленный круг по часовой стрелке, затем против. Повтори 5 раз.",
+      "voice_prompts": [
+        "По часовой стрелке",
+        "Против часовой стрелки"
+      ],
+      "pattern": {
+        "type": "Circular",
+        "direction": "CLOCKWISE",
+        "radiusThreshold": 0.7
+      },
+      "target": {
+        "type": "TimeBound",
+        "seconds": 50
+      }
+    },
+    {
+      "id": "ex_drift",
+      "title": "Дрейф",
+      "description": "Смотри в пространство, не пытаясь сфокусироваться. Глаза просто «плывут».",
+      "voice_prompts": [
+        "Смотри в пространство"
+      ],
+      "pattern": {
+        "type": "NoTracking"
+      },
+      "target": {
+        "type": "TimeBound",
+        "seconds": 30
+      }
+    },
+    {
+      "id": "ex_squeeze",
+      "title": "Зажмуривание",
+      "description": "Плотно зажмурь глаза на 3 секунды, затем открой и расслабь на 3 секунды. Повтори 10 раз.",
+      "voice_prompts": [
+        "Зажмурься",
+        "Открой глаза"
+      ],
+      "pattern": {
+        "type": "Blink",
+        "requiredOpennessDelta": 0.4
+      },
+      "target": {
+        "type": "TimeBound",
+        "seconds": 60
+      }
+    },
+    {
+      "id": "ex_squeeze_short",
+      "title": "Зажмуривание",
+      "description": "Плотно зажмурь глаза на 3 секунды, затем открой и расслабь на 3 секунды. Повтори 5 раз.",
+      "voice_prompts": [
+        "Зажмурься",
+        "Открой глаза"
+      ],
+      "pattern": {
+        "type": "Blink",
+        "requiredOpennessDelta": 0.4
+      },
+      "target": {
+        "type": "TimeBound",
+        "seconds": 30
+      }
+    },
+    {
+      "id": "ex_shade",
+      "title": "Тень",
+      "description": "Закрой глаза и полностью расслабься на 40 секунд. Не думай ни о чем, просто дыши.",
+      "voice_prompts": [
+        "Отдохни"
+      ],
+      "pattern": {
+        "type": "NoTracking"
+      },
+      "target": {
+        "type": "TimeBound",
+        "seconds": 40
+      }
+    },
+    {
+      "id": "ex_infinity",
+      "title": "Восьмерка",
+      "description": "Медленно рисуй глазами горизонтальную восьмерку. Повтори 5 раз.",
+      "voice_prompts": [
+        "По часовой стрелке",
+        "Против часовой стрелки"
+      ],
+      "pattern": {
+        "type": "Circular",
+        "direction": "CLOCKWISE",
+        "radiusThreshold": 0.6
+      },
+      "target": {
+        "type": "TimeBound",
+        "seconds": 40
+      }
+    },
+    {
+      "id": "ex_square",
+      "title": "Квадрат",
+      "description": "Медленно переводи взгляд по углам экрана: 5 раз по часовой стрелке, затем 5 раз против. На экране последовательно загораются маркеры.",
+      "voice_prompts": [
+        "По часовой стрелке",
+        "Против часовой стрелки"
+      ],
+      "pattern": {
+        "type": "DynamicHoldSequence",
+        "zones": [
+          "UP",
+          "RIGHT",
+          "DOWN",
+          "LEFT"
+        ],
+        "switchIntervalSeconds": 2,
+        "amplitudeThreshold": 0.75
+      },
+      "target": {
+        "type": "TimeBound",
+        "seconds": 80
+      }
+    },
+    {
+      "id": "ex_distance",
+      "title": "Дистанция",
+      "description": "Посмотри поверх экрана на дальний объект 3 секунды, затем верни взгляд на точку на экране. Повтори 10 раз.",
+      "voice_prompts": [
+        "Вдаль",
+        "На точку"
+      ],
+      "pattern": {
+        "type": "DynamicHoldSequence",
+        "zones": [
+          "DISTANT",
+          "CENTER"
+        ],
+        "switchIntervalSeconds": 3,
+        "amplitudeThreshold": 0.8
+      },
+      "target": {
+        "type": "TimeBound",
+        "seconds": 60
+      }
+    },
+    {
+      "id": "ex_pause",
+      "title": "Пауза",
+      "description": "Мягко сомкни веки, полностью расслабь мышцы лица и посиди так примерно одну минуту. Не открывай глаза до звукового сигнала.",
+      "voice_prompts": [
+        "Отдохни"
+      ],
+      "pattern": {
+        "type": "NoTracking"
+      },
+      "target": {
+        "type": "TimeBound",
+        "seconds": 60
+      }
+    },
+    {
+      "id": "ex_fog",
+      "title": "Туман",
+      "description": "Смотри в пространство, позволяя изображению слегка «расплываться». Глубокое расслабление.",
+      "voice_prompts": [
+        "Смотри в пространство"
+      ],
+      "pattern": {
+        "type": "NoTracking"
+      },
+      "target": {
+        "type": "TimeBound",
+        "seconds": 30
+      }
+    },
+    {
+      "id": "ex_slow_vertical",
+      "title": "Медленная вертикаль",
+      "description": "Очень медленно и плавно посмотри вверх, потом вниз. Повтори 5 раз.",
+      "voice_prompts": [
+        "Вверх",
+        "Вниз"
+      ],
+      "pattern": {
+        "type": "DynamicHoldSequence",
+        "zones": [
+          "UP",
+          "DOWN"
+        ],
+        "switchIntervalSeconds": 4,
+        "amplitudeThreshold": 0.8
+      },
+      "target": {
+        "type": "TimeBound",
+        "seconds": 40
+      }
+    },
+    {
+      "id": "ex_slow_horizontal",
+      "title": "Медленная горизонталь",
+      "description": "Очень медленно и плавно посмотри влево, потом вправо. Повтори 5 раз.",
+      "voice_prompts": [
+        "Влево",
+        "Вправо"
+      ],
+      "pattern": {
+        "type": "DynamicHoldSequence",
+        "zones": [
+          "LEFT",
+          "RIGHT"
+        ],
+        "switchIntervalSeconds": 4,
+        "amplitudeThreshold": 0.8
+      },
+      "target": {
+        "type": "TimeBound",
+        "seconds": 40
+      }
+    },
+    {
+      "id": "ex_slow_infinity",
+      "title": "Медленная восьмерка",
+      "description": "Очень медленно и плавно рисуй глазами горизонтальную восьмерку: 3 раза в одну сторону, затем 3 раза в другую. Веди взгляд за бирюзовым маркером.",
+      "voice_prompts": [
+        "По часовой стрелке",
+        "Против часовой стрелки"
+      ],
+      "pattern": {
+        "type": "Circular",
+        "direction": "CLOCKWISE",
+        "radiusThreshold": 0.5
+      },
+      "target": {
+        "type": "TimeBound",
+        "seconds": 72
+      }
+    },
+    {
+      "id": "ex_relief",
+      "title": "Релакс",
+      "description": "Закрой глаза. Слегка напряги веки на 2 секунды, затем полностью расслабь на 4 секунды. Повтори 10 раз.",
+      "voice_prompts": [
+        "Зажмурься",
+        "Открой глаза"
+      ],
+      "pattern": {
+        "type": "NoTracking"
+      },
+      "target": {
+        "type": "TimeBound",
+        "seconds": 60
+      }
+    },
+    {
+      "id": "ex_exhale",
+      "title": "Выдох",
+      "description": "Не открывая глаз, сделай 5 медленных, глубоких выдохов. Полностью отпусти напряжение.",
+      "voice_prompts": [
+        "Смотри в пространство"
+      ],
+      "pattern": {
+        "type": "NoTracking"
+      },
+      "target": {
+        "type": "TimeBound",
+        "seconds": 30
+      }
+    },
+    {
+      "id": "ex_approach",
+      "title": "Приближение",
+      "description": "Медленно подноси указательный палец к носу и отдаляй обратно к экрану, непрерывно удерживая на нём взгляд. Повтори 8 раз и подтверждай тапом.",
+      "voice_prompts": [
+        "На точку"
+      ],
+      "pattern": {
+        "type": "NoTracking"
+      },
+      "target": {
+        "type": "TimeBound",
+        "seconds": 60
+      }
+    },
+    {
+      "id": "ex_curtains",
+      "title": "Шторки",
+      "description": "Мягко и плавно закройте веки, полностью расслабив глаза в покое на 4 секунды, затем откройте их на 2 секунды. Повтори 10 раз.",
+      "voice_prompts": [
+        "Зажмурься",
+        "Открой глаза"
+      ],
+      "pattern": {
+        "type": "NoTracking"
+      },
+      "target": {
+        "type": "TimeBound",
+        "seconds": 60
       }
     }
   ],
   "workouts": [
     {
-      "id": "workout_comfort_01",
-      "nameKey": "ui.workout.comfort.title",
+      "id": "workout_boost",
+      "title": "Тонус",
+      "description": "Быстрая экспресс-разминка для уставших глаз. Комплекс мгновенно снимает сухость, активирует кровообращение и возвращает четкость зрения.",
+      "duration_minutes": 6,
+      "difficulty": "Средний",
+      "show_on_home": true,
       "exerciseIds": [
-        "ex_blink_warmup",
-        "ex_center_hold"
+        "ex_blink",
+        "ex_vertical",
+        "ex_horizontal",
+        "ex_diagonal_1",
+        "ex_diagonal_2",
+        "ex_circles",
+        "ex_drift"
+      ]
+    },
+    {
+      "id": "workout_reset",
+      "title": "Перезагрузка",
+      "description": "Максимальное глубокое восстановление для сильно утомленных глаз. Комплекс эффективно снимает спазмы и мышечные зажимы, устраняет ощущение «песка».",
+      "duration_minutes": 13,
+      "difficulty": "Интенсивный",
+      "show_on_home": true,
+      "exerciseIds": [
+        "ex_blink",
+        "ex_squeeze",
+        "ex_shade",
+        "ex_vertical",
+        "ex_horizontal",
+        "ex_diagonal_1_long",
+        "ex_diagonal_2_long",
+        "ex_infinity",
+        "ex_square",
+        "ex_distance",
+        "ex_drift",
+        "ex_pause"
+      ]
+    },
+    {
+      "id": "workout_relax",
+      "title": "Расслабление",
+      "description": "Максимальное глубокое восстановление для сильно утомленных глаз. Эффективно снимает спазмы и мышечные зажимы, устраняет ощущение «песка» и полностью обновляет зрительную систему.",
+      "duration_minutes": 9,
+      "difficulty": "Средний",
+      "show_on_home": true,
+      "exerciseIds": [
+        "ex_blink",
+        "ex_squeeze_short",
+        "ex_shade",
+        "ex_fog",
+        "ex_slow_vertical",
+        "ex_slow_horizontal",
+        "ex_slow_infinity",
+        "ex_relief",
+        "ex_exhale"
+      ]
+    },
+    {
+      "id": "workout_focus",
+      "title": "Фокусировка",
+      "description": "Интенсивный фитнес-тренинг для развития чёткости зрения. Комплекс активно тренирует глазные мышцы, возвращает идеальный фокус.",
+      "duration_minutes": 6,
+      "difficulty": "Интенсивный",
+      "show_on_home": true,
+      "exerciseIds": [
+        "ex_blink",
+        "ex_vertical",
+        "ex_horizontal",
+        "ex_distance",
+        "ex_approach",
+        "ex_drift"
+      ]
+    },
+    {
+      "id": "workout_morning",
+      "title": "Утро",
+      "description": "Мягкое утреннее пробуждение для ваших глаз. Комплекс эффективно снимает ночную отечность век, запускает естественное увлажнение роговицы.",
+      "duration_minutes": 5,
+      "difficulty": "Легкий",
+      "show_on_home": false,
+      "exerciseIds": [
+        "ex_blink",
+        "ex_horizontal",
+        "ex_vertical",
+        "ex_infinity",
+        "ex_drift"
+      ]
+    },
+    {
+      "id": "workout_evening",
+      "title": "Вечер",
+      "description": "Глубокая вечерняя разгрузка для вашего зрения. Комплекс принудительно расслабляет зажатую за день цилиарную мышцу, снимает симптом «тяжелых век».",
+      "duration_minutes": 4,
+      "difficulty": "Легкий",
+      "show_on_home": false,
+      "exerciseIds": [
+        "ex_blink",
+        "ex_distance",
+        "ex_curtains",
+        "ex_drift"
       ]
     }
   ]
