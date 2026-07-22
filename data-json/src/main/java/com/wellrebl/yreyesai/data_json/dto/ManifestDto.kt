@@ -33,10 +33,11 @@ data class ExerciseDto(
  */
 @Serializable
 data class WorkoutDto(
-    @SerialName("id")
-    val id: String,
-    @SerialName("nameKey")
-    val nameKey: String,
-    @SerialName("exerciseIds")
-    val exerciseIds: List<String>
+    @SerialName("id") val id: String,
+    @SerialName("title") val title: String,
+    @SerialName("description") val description: String,
+    @SerialName("duration_minutes") val durationMinutes: Int,
+    @SerialName("difficulty") val difficulty: String,
+    @SerialName("show_on_home") val showOnHome: Boolean,
+    @SerialName("exerciseIds") val exerciseIds: List<String>
 )

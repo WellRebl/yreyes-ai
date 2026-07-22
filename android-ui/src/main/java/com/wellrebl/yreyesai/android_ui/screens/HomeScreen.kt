@@ -99,41 +99,39 @@ fun HomeScreen(
             modifier = modifier.fillMaxSize(),
             color = MaterialTheme.colorScheme.background
         ) {
-            ScreenWithBottomNav(selectedTab = selectedTab, onTabSelected = onTabSelected) {
-                LazyColumn(
-                    modifier = Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(
-                        start = 20.dp,
-                        end = 20.dp,
-                        top = 28.dp,
-                        bottom = 120.dp
-                    ),
-                    verticalArrangement = Arrangement.spacedBy(18.dp)
-                ) {
-                    item {
-                        Column {
-                            Text(text = greeting, color = TextMuted, fontSize = 17.sp)
-                            Text(
-                                text = "Как твои глаза\nсейчас?",
-                                color = TextMain,
-                                fontSize = 30.sp,
-                                lineHeight = 33.sp,
-                                fontWeight = FontWeight.Bold
-                            )
-                        }
-                    }
-                    item {
-                        EyeStateCard(
-                            onFeelingSelected = { feeling ->
-                                // Direct routing via strict domain identifier without intermediate string evaluation loops
-                                onOpenTraining(feeling.workoutId)
-                            }
+            LazyColumn(
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = PaddingValues(
+                    start = 20.dp,
+                    end = 20.dp,
+                    top = 3.dp,
+                    bottom = 120.dp
+                ),
+                verticalArrangement = Arrangement.spacedBy(18.dp)
+            ) {
+                item {
+                    Column {
+                        Text(text = greeting, color = TextMuted, fontSize = 17.sp)
+                        Text(
+                            text = "Как твои глаза\nсейчас?",
+                            color = TextMain,
+                            fontSize = 30.sp,
+                            lineHeight = 33.sp,
+                            fontWeight = FontWeight.Bold
                         )
                     }
-                    item {
-                        // TODO: Connect the real local persistence database history from ViewModel stream later
-                        QuickStatsRow(sessions = emptyList())
-                    }
+                }
+                item {
+                    EyeStateCard(
+                        onFeelingSelected = { feeling ->
+                            // Direct routing via strict domain identifier without intermediate string evaluation loops
+                            onOpenTraining(feeling.workoutId)
+                        }
+                    )
+                }
+                item {
+                    // TODO: Connect the real local persistence database history from ViewModel stream later
+                    QuickStatsRow(sessions = emptyList())
                 }
             }
         }
@@ -152,7 +150,7 @@ fun HomeScreenPreview() {
         viewModel = mockViewModel,
         selectedTab = MainTab.HOME,
         onTabSelected = {},
-        onOpenTraining = { trainingId ->
+        onOpenTraining = { _ ->
             // Diagnostic stub container capturing interactive tap payloads for trace verification
         }
     )

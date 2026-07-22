@@ -12,24 +12,31 @@ import com.wellrebl.yreyesai.domain.model.Workout
 /**
  * Transforms a polymorphic pattern data transfer object into its rigid domain entity.
  */
-fun PatternDto.toDomain(): EyeMovementPattern = when (this) {
-    is PatternDto.HoldDto -> EyeMovementPattern.Hold(
-        zone = this.zone,
-        amplitudeThreshold = this.amplitudeThreshold
-    )
-    is PatternDto.CircularDto -> EyeMovementPattern.Circular(
-        direction = this.direction,
-        radiusThreshold = this.radiusThreshold
-    )
-    is PatternDto.DiagonalDto -> EyeMovementPattern.Diagonal(
-        startPoint = this.startPoint,
-        endPoint = this.endPoint,
-        smoothnessThreshold = this.smoothnessThreshold
-    )
-    is PatternDto.BlinkDto -> EyeMovementPattern.Blink(
-        requiredOpennessDelta = this.requiredOpennessDelta
-    )
-    is PatternDto.NoTrackingDto -> EyeMovementPattern.NoTracking
+fun PatternDto.toDomain(): EyeMovementPattern {
+    return when (this) {
+        is PatternDto.HoldDto -> EyeMovementPattern.Hold(
+            zone = this.zone,
+            amplitudeThreshold = this.amplitudeThreshold
+        )
+        is PatternDto.CircularDto -> EyeMovementPattern.Circular(
+            direction = this.direction,
+            radiusThreshold = this.radiusThreshold
+        )
+        is PatternDto.DiagonalDto -> EyeMovementPattern.Diagonal(
+            startPoint = this.startPoint,
+            endPoint = this.endPoint,
+            smoothnessThreshold = this.smoothnessThreshold
+        )
+        is PatternDto.BlinkDto -> EyeMovementPattern.Blink(
+            requiredOpennessDelta = this.requiredOpennessDelta
+        )
+        is PatternDto.DynamicHoldSequenceDto -> EyeMovementPattern.DynamicHoldSequence(
+            zones = this.zones,
+            switchIntervalSeconds = this.switchIntervalSeconds,
+            amplitudeThreshold = this.amplitudeThreshold
+        )
+        PatternDto.NoTrackingDto -> EyeMovementPattern.NoTracking
+    }
 }
 
 /**
@@ -65,9 +72,14 @@ fun WorkoutDto.toDomain(exercisesMap: Map<String, Exercise>): Workout {
             "Structural integrity violation: Exercise Reference '$exerciseId' inside Workout '${this.id}' is missing."
         }
     }
+
     return Workout(
         id = this.id,
-        nameKey = this.nameKey,
+        title = this.title,
+        description = this.description,
+        durationMinutes = this.durationMinutes,
+        difficulty = this.difficulty,
+        showOnHome = this.showOnHome,
         exercises = compiledExercises
     )
 }
